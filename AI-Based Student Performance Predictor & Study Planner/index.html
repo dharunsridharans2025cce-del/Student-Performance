@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Performance Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">HTML-based student planner</p>
+          <h1>Student Performance Dashboard</h1>
+          <p class="hero-text">
+            Manage student records, review marks, and track attendance from your browser.
+          </p>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="panel form-panel">
+          <h2 id="form-title">Add Student</h2>
+          <form id="student-form">
+            <div class="form-row">
+              <label>
+                Name
+                <input type="text" id="name" name="name" required />
+              </label>
+              <label>
+                Roll No.
+                <input type="number" id="roll" name="roll" required min="1" />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Attendance (%)
+                <input type="number" id="attendance" name="attendance" required min="0" max="100" />
+              </label>
+            </div>
+
+            <div class="subject-grid">
+              <label>
+                Math
+                <input type="number" id="Math" name="Math" min="0" max="100" value="0" />
+              </label>
+              <label>
+                Java
+                <input type="number" id="Java" name="Java" min="0" max="100" value="0" />
+              </label>
+              <label>
+                Python
+                <input type="number" id="Python" name="Python" min="0" max="100" value="0" />
+              </label>
+              <label>
+                DBMS
+                <input type="number" id="DBMS" name="DBMS" min="0" max="100" value="0" />
+              </label>
+              <label>
+                Cloud
+                <input type="number" id="Cloud" name="Cloud" min="0" max="100" value="0" />
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary">Save Student</button>
+              <button type="button" id="cancel-edit" class="secondary hidden">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel stats-panel">
+          <h2>Overview</h2>
+          <div id="summary-cards" class="summary-cards"></div>
+        </section>
+      </main>
+
+      <section class="panel table-panel">
+        <div class="table-header">
+          <h2>Student Records</h2>
+          <p>Saved locally in this browser.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Roll</th>
+                <th>Attendance</th>
+                <th>Math</th>
+                <th>Java</th>
+                <th>Python</th>
+                <th>DBMS</th>
+                <th>Cloud</th>
+                <th>Average</th>
+                <th>Grade</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
